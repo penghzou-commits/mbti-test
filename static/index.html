@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+    <title>MBTI 人格测试</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: { 50: '#f0edff', 100: '#e0dbff', 200: '#c4b8ff', 300: '#a594ff', 400: '#8b6fff', 500: '#6C5CE7', 600: '#5a48d1', 700: '#4835b5', 800: '#362599', 900: '#24177d' },
+                        accent: { 50: '#fff0f6', 100: '#ffe0ec', 200: '#ffc1d9', 300: '#ff99c0', 400: '#FD79A8', 500: '#e8568a', 600: '#c4366d', 700: '#a02050', 800: '#7c1033', 900: '#580016' },
+                        dark: '#1a1a2e',
+                        light: '#F8F9FC',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen font-sans antialiased">
+
+    <!-- 全局背景 -->
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-50 via-purple-50/40 to-pink-50/30"></div>
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiM2QzVDRTciIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-60"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 sm:gap-3 cursor-pointer group" id="navLogo">
+                <div class="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary-500 to-accent-400 flex items-center justify-center shadow-lg shadow-primary-500/25 group-hover:shadow-primary-500/40 transition-all duration-300 group-hover:scale-105">
+                    <i class="fas fa-brain text-white text-sm sm:text-lg"></i>
+                    <div class="absolute inset-0 rounded-xl sm:rounded-2xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-base sm:text-lg font-bold bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text text-transparent leading-tight">MBTI</span>
+                    <span class="text-[9px] sm:text-[10px] text-gray-400 font-medium tracking-wider uppercase">Personality Test</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="navAbout" class="hidden sm:flex items-center gap-2 px-4 py-2 text-gray-500 hover:text-primary-600 transition-all text-sm font-medium rounded-xl hover:bg-primary-50">
+                    <i class="fas fa-compass text-xs"></i>
+                    关于MBTI
+                </button>
+                <button id="navStart" class="group relative px-3.5 py-2 sm:px-5 sm:py-2.5 bg-gradient-to-r from-primary-500 to-accent-400 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                    <span class="relative z-10 flex items-center gap-1.5 sm:gap-2">
+                        <i class="fas fa-play text-[10px] sm:text-xs"></i>
+                        开始测试
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-accent-400 to-primary-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <main class="pt-16 sm:pt-20">
+        <section id="welcomePage" class="min-h-screen">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full">
+                <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center mb-16 lg:mb-24 min-h-[50vh] lg:min-h-[70vh]">
+                    <div class="space-y-5 sm:space-y-8 hero-content">
+                        <div class="inline-flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 bg-primary-50 border border-primary-100 rounded-full text-primary-600 text-xs sm:text-sm font-medium backdrop-blur-sm">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
+                            </span>
+                            <span>探索你的内在世界</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-black text-dark leading-[1.15] tracking-tight">
+                            发现你的
+                            <span class="relative inline-block">
+                                <span class="bg-gradient-to-r from-primary-500 via-accent-400 to-primary-400 bg-clip-text text-transparent">MBTI</span>
+                                <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 120 8" fill="none"><path d="M2 6C20 2 40 2 60 4C80 6 100 3 118 2" stroke="url(#underline-grad)" stroke-width="3" stroke-linecap="round"/><defs><linearGradient id="underline-grad" x1="0" y1="0" x2="120" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#6C5CE7"/><stop offset="1" stop-color="#FD79A8"/></linearGradient></defs></svg>
+                            </span>
+                            <br>人格类型
+                        </h1>
+                        <p class="text-gray-500 text-base sm:text-lg leading-relaxed max-w-lg">
+                            MBTI（迈尔斯-布里格斯类型指标）是全球最受欢迎的人格测试之一。通过回答精心设计的问题，了解你的性格特质、优势和潜力。
+                        </p>
+                        <div class="flex flex-wrap gap-3 sm:gap-4 pt-2">
+                            <button id="heroStartBtn" class="group relative px-6 py-3 sm:px-9 sm:py-4 bg-gradient-to-r from-primary-500 to-accent-400 text-white rounded-2xl text-base sm:text-lg font-bold shadow-xl shadow-primary-500/25 hover:shadow-2xl hover:shadow-primary-500/30 transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+                                <span class="relative z-10 flex items-center gap-2">
+                                    <i class="fas fa-rocket group-hover:animate-bounce"></i>
+                                    开始测试
+                                </span>
+                                <div class="absolute inset-0 bg-gradient-to-r from-accent-400 to-primary-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            </button>
+                            <button id="heroLearnBtn" class="group px-6 py-3 sm:px-9 sm:py-4 border-2 border-primary-200 text-primary-600 rounded-2xl text-base sm:text-lg font-bold hover:bg-primary-50 hover:border-primary-300 transition-all duration-300">
+                                <i class="fas fa-book-open mr-2 group-hover:rotate-12 transition-transform"></i>
+                                了解更多
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4 sm:gap-8 pt-2 sm:pt-4">
+                            <div class="flex items-center gap-2 sm:gap-2.5">
+                                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-primary-50 flex items-center justify-center">
+                                    <i class="fas fa-clock text-primary-500 text-xs sm:text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] sm:text-xs text-gray-400">预计时长</div>
+                                    <div class="text-xs sm:text-sm font-semibold text-gray-700">3-25分钟</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 sm:gap-2.5">
+                                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-accent-50 flex items-center justify-center">
+                                    <i class="fas fa-list-check text-accent-500 text-xs sm:text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] sm:text-xs text-gray-400">题库版本</div>
+                                    <div class="text-xs sm:text-sm font-semibold text-gray-700">3个版本</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 sm:gap-2.5">
+                                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-green-50 flex items-center justify-center">
+                                    <i class="fas fa-shield-halved text-green-500 text-xs sm:text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] sm:text-xs text-gray-400">测试保障</div>
+                                    <div class="text-xs sm:text-sm font-semibold text-gray-700">科学可靠</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative hero-visual hidden sm:block">
+                        <div class="absolute -top-8 -right-8 w-72 h-72 bg-gradient-to-br from-primary-200/40 to-accent-200/40 rounded-full blur-3xl"></div>
+                        <div class="absolute -bottom-8 -left-8 w-56 h-56 bg-gradient-to-br from-accent-200/30 to-primary-200/30 rounded-full blur-3xl"></div>
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-gradient-to-br from-primary-500/10 to-accent-400/10 rounded-3xl transform rotate-2"></div>
+                            <div class="relative glass-card rounded-3xl p-2 shadow-2xl">
+                                <img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/34852238-831c-4e09-808a-019a1355c635/image_1776246596_3_1.jpg" alt="MBTI人格类型" class="w-full rounded-2xl object-cover" style="max-height: 400px;">
+                                <div class="absolute -left-4 top-1/4 glass-card rounded-2xl px-4 py-3 shadow-xl animate-float-slow">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0"><img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/061972f2-6514-4d09-a005-418cae317643/image_1776254108_1_3.jpg" alt="INTJ" class="w-full h-full object-cover" /></span>
+                                        <div>
+                                            <div class="text-xs font-bold text-gray-700">INTJ</div>
+                                            <div class="text-[10px] text-gray-400">建筑师</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute -right-4 top-2/3 glass-card rounded-2xl px-4 py-3 shadow-xl animate-float-delayed">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0"><img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/d416c4f9-a84a-4d9f-8fd8-a96e5a85ad42/image_1776254032_2_1.jpg" alt="ENFJ" class="w-full h-full object-cover" /></span>
+                                        <div>
+                                            <div class="text-xs font-bold text-gray-700">ENFJ</div>
+                                            <div class="text-[10px] text-gray-400">主人公</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute -right-2 top-1/4 glass-card rounded-2xl px-4 py-3 shadow-xl animate-float">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0"><img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/with/7097470b-94c8-4d1c-bbe2-ad498a090f7f/image_1776254023_3_3.jpg" alt="INFP" class="w-full h-full object-cover" /></span>
+                                        <div>
+                                            <div class="text-xs font-bold text-gray-700">INFP</div>
+                                            <div class="text-[10px] text-gray-400">调停者</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-16 lg:mb-24" id="aboutSection">
+                    <div class="text-center mb-8 sm:mb-14">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 border border-primary-100 rounded-full text-primary-600 text-xs font-semibold uppercase tracking-wider mb-4">
+                            <i class="fas fa-layer-group"></i>
+                            Core Dimensions
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-black text-dark mb-3 sm:mb-4">MBTI 四大维度</h2>
+                        <p class="text-gray-400 text-sm sm:text-lg max-w-xl mx-auto">每个维度代表你处理信息和做决策的不同方式</p>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                        <div class="group dimension-card relative bg-white/70 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-white/80 overflow-hidden">
+                            <div class="absolute top-0 right-0 w-20 sm:w-32 h-20 sm:h-32 bg-gradient-to-bl from-blue-100/60 to-transparent rounded-bl-full transition-all duration-500 group-hover:w-40 group-hover:h-40"></div>
+                            <div class="relative">
+                                <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center mb-3 sm:mb-5 shadow-lg shadow-blue-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                                    <i class="fas fa-users text-white text-sm sm:text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-dark text-sm sm:text-lg mb-2 sm:mb-3">精力来源</h3>
+                                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2 sm:mb-4">
+                                    <span class="px-2 py-1 sm:px-3 sm:py-1.5 bg-blue-50 text-blue-600 rounded-lg text-[10px] sm:text-xs font-bold border border-blue-100">E 外向</span>
+                                    <span class="text-gray-300 text-[10px] sm:text-xs">vs</span>
+                                    <span class="px-2 py-1 sm:px-3 sm:py-1.5 bg-indigo-50 text-indigo-600 rounded-lg text-[10px] sm:text-xs font-bold border border-indigo-100">I 内向</span>
+                                </div>
+                                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed hidden sm:block">你是从与他人互动中获取能量，还是从独处中恢复精力？</p>
+                            </div>
+                        </div>
+                        <div class="group dimension-card relative bg-white/70 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-white/80 overflow-hidden">
+                            <div class="absolute top-0 right-0 w-20 sm:w-32 h-20 sm:h-32 bg-gradient-to-bl from-emerald-100/60 to-transparent rounded-bl-full transition-all duration-500 group-hover:w-40 group-hover:h-40"></div>
+                            <div class="relative">
+                                <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mb-3 sm:mb-5 shadow-lg shadow-emerald-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                                    <i class="fas fa-eye text-white text-sm sm:text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-dark text-sm sm:text-lg mb-2 sm:mb-3">认知方式</h3>
+                                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2 sm:mb-4">
+                                    <span class="px-2 py-1 sm:px-3 sm:py-1.5 bg-emerald-50 text-emerald-600 rounded-lg text-[10px] sm:text-xs font-bold border border-emerald-100">S 感觉</span>
+                                    <span class="text-gray-300 text-[10px] sm:text-xs">vs</span>
+                                    <span class="px-2 py-1 sm:px-3 sm:py-1.5 bg-teal-50 text-teal-600 rounded-lg text-[10px] sm:text-xs font-bold border border-teal-100">N 直觉</span>
+                                </div>
+                                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed hidden sm:block">你更关注具体的事实和细节，还是更倾向于看到整体的模式和可能性？</p>
+                            </div>
+                        </div>
+                        <div class="group dimension-card relative bg-white/70 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-white/80 overflow-hidden">
+                            <div class="absolute top-0 right-0 w-20 sm:w-32 h-20 sm:h-32 bg-gradient-to-bl from-orange-100/60 to-transparent rounded-bl-full transition-all duration-500 group-hover:w-40 group-hover:h-40"></div>
+                            <div class="relative">
+                                <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center mb-3 sm:mb-5 shadow-lg shadow-orange-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                                    <i class="fas fa-scale-balanced text-white text-sm sm:text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-dark text-sm sm:text-lg mb-2 sm:mb-3">决策方式</h3>
+                                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2 sm:mb-4">
+                                    <span class="px-2 py-1 sm:px-3 sm:py-1.5 bg-orange-50 text-orange-600 rounded-lg text-[10px] sm:text-xs font-bold border border-orange-100">T 思考</span>
+                                    <span class="text-gray-300 text-[10px] sm:text-xs">vs</span>
+                                    <span class="px-2 py-1 sm:px-3 sm:py-1.5 bg-red-50 text-red-600 rounded-lg text-[10px] sm:text-xs font-bold border border-red-100">F 情感</span>
+                                </div>
+                                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed hidden sm:block">你做决定时更依赖逻辑分析，还是更注重个人价值观和他人感受？</p>
+                            </div>
+                        </div>
+                        <div class="group dimension-card relative bg-white/70 backdrop-blur-sm rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border border-white/80 overflow-hidden">
+                            <div class="absolute top-0 right-0 w-20 sm:w-32 h-20 sm:h-32 bg-gradient-to-bl from-purple-100/60 to-transparent rounded-bl-full transition-all duration-500 group-hover:w-40 group-hover:h-40"></div>
+                            <div class="relative">
+                                <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center mb-3 sm:mb-5 shadow-lg shadow-purple-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
+                                    <i class="fas fa-calendar-check text-white text-sm sm:text-lg"></i>
+                                </div>
+                                <h3 class="font-bold text-dark text-sm sm:text-lg mb-2 sm:mb-3">生活方式</h3>
+                                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-2 sm:mb-4">
+                                    <span class="px-2 py-1 sm:px-3 sm:py-1.5 bg-purple-50 text-purple-600 rounded-lg text-[10px] sm:text-xs font-bold border border-purple-100">J 判断</span>
+                                    <span class="text-gray-300 text-[10px] sm:text-xs">vs</span>
+                                    <span class="px-2 py-1 sm:px-3 sm:py-1.5 bg-pink-50 text-pink-600 rounded-lg text-[10px] sm:text-xs font-bold border border-pink-100">P 感知</span>
+                                </div>
+                                <p class="text-gray-400 text-xs sm:text-sm leading-relaxed hidden sm:block">你更喜欢有计划、有条理的生活，还是更享受灵活、随性的方式？</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-16 lg:mb-24">
+                    <div class="text-center mb-8 sm:mb-14">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-accent-50 border border-accent-100 rounded-full text-accent-500 text-xs font-semibold uppercase tracking-wider mb-4">
+                            <i class="fas fa-fingerprint"></i>
+                            16 Personalities
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-black text-dark mb-3 sm:mb-4">16种人格类型</h2>
+                        <p class="text-gray-400 text-sm sm:text-lg max-w-xl mx-auto">每种类型都有独特的优势和魅力，找到属于你的那一个</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-10" id="personalityGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="versionPage" class="min-h-screen hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+                <div class="text-center mb-8 sm:mb-12 animate-fade-in-up">
+                    <div class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 bg-primary-50 border border-primary-100 rounded-full text-primary-600 text-xs sm:text-sm font-medium mb-4 sm:mb-6">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>选择测试版本</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-black text-dark mb-3 sm:mb-4">选择适合你的版本</h2>
+                    <p class="text-gray-400 text-sm sm:text-lg max-w-xl mx-auto">我们提供三种不同的测试版本，满足你的不同需求</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8" id="versionCards"></div>
+                <div class="text-center">
+                    <button id="backToHomeBtn" class="group px-6 py-2.5 sm:px-8 sm:py-3 border-2 border-gray-200 text-gray-500 rounded-xl sm:rounded-2xl text-sm font-bold hover:bg-gray-50 hover:border-gray-300 transition-all duration-300">
+                        <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i>
+                        返回首页
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="testPage" class="min-h-screen hidden">
+            <div class="max-w-3xl mx-auto px-3 sm:px-6 py-4 sm:py-8">
+                <div class="glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-6 mb-6 sm:mb-8 sticky top-[3.5rem] sm:top-20 z-40 shadow-xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-primary-500 to-accent-400 flex items-center justify-center">
+                                <i class="fas fa-chart-line text-white text-xs"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-600">测试进度</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-black bg-gradient-to-r from-primary-500 to-accent-400 bg-clip-text text-transparent" id="progressText">0 / 56</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-primary-500 via-accent-400 to-primary-400 rounded-full transition-all duration-700 ease-out relative" style="width: 0%">
+                            <div class="absolute inset-0 bg-gradient-to-r from-white/0 via-white/30 to-white/0 animate-shimmer"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-3">
+                        <div class="flex items-center gap-1.5 text-xs text-gray-400"><div class="w-2 h-2 rounded-full bg-blue-400"></div><span>E/I</span></div>
+                        <div class="flex items-center gap-1.5 text-xs text-gray-400"><div class="w-2 h-2 rounded-full bg-emerald-400"></div><span>S/N</span></div>
+                        <div class="flex items-center gap-1.5 text-xs text-gray-400"><div class="w-2 h-2 rounded-full bg-orange-400"></div><span>T/F</span></div>
+                        <div class="flex items-center gap-1.5 text-xs text-gray-400"><div class="w-2 h-2 rounded-full bg-purple-400"></div><span>J/P</span></div>
+                    </div>
+                </div>
+                <div id="questionContainer" class="space-y-6"></div>
+                <div class="text-center mt-8 sm:mt-12 pb-8 sm:pb-12" id="submitArea" style="display: none;">
+                    <button id="submitBtn" class="group relative px-8 py-4 sm:px-14 sm:py-5 bg-gradient-to-r from-primary-500 to-accent-400 text-white rounded-xl sm:rounded-2xl text-base sm:text-lg font-bold shadow-xl shadow-primary-500/25 hover:shadow-2xl hover:shadow-primary-500/30 transition-all duration-300 hover:-translate-y-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-xl overflow-hidden" disabled>
+                        <span class="relative z-10 flex items-center gap-3">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            查看我的人格类型
+                            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-accent-400 to-primary-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </button>
+                    <p class="text-gray-400 text-sm mt-4 font-medium" id="submitHint">请回答所有题目后提交</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultPage" class="min-h-screen hidden">
+            <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-8" id="resultContent"></div>
+        </section>
+
+        <!-- 人格详情页 -->
+        <section id="personalityDetailPage" class="min-h-screen hidden">
+            <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-8" id="personalityDetailContent"></div>
+        </section>
+    </main>
+
+    <footer class="relative bg-white/60 backdrop-blur-md border-t border-gray-100/80 py-4 sm:py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <div class="flex items-center justify-center gap-2 mb-2 sm:mb-3">
+                <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-primary-500 to-accent-400 flex items-center justify-center">
+                    <i class="fas fa-brain text-white text-[10px] sm:text-xs"></i>
+                </div>
+                <span class="text-xs sm:text-sm font-bold bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text text-transparent">MBTI 人格测试</span>
+            </div>
+            <p class="text-gray-300 text-[10px] sm:text-xs mb-2 sm:mb-3">本测试仅供娱乐和自我探索参考，不构成专业心理评估</p>
+        </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1052 @@
+/* ========== 全局基础样式 ========== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== 背景装饰球 ========== */
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    animation: orb-float 20s ease-in-out infinite;
+}
+
+.bg-orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.15), transparent 70%);
+    top: -10%;
+    right: -10%;
+    animation-delay: 0s;
+}
+
+.bg-orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(253, 121, 168, 0.12), transparent 70%);
+    bottom: 20%;
+    left: -5%;
+    animation-delay: -7s;
+}
+
+.bg-orb-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(0, 206, 201, 0.1), transparent 70%);
+    top: 50%;
+    right: 20%;
+    animation-delay: -14s;
+}
+
+@keyframes orb-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -30px) scale(1.05); }
+    50% { transform: translate(-20px, 20px) scale(0.95); }
+    75% { transform: translate(15px, 15px) scale(1.02); }
+}
+
+/* ========== 玻璃态卡片 ========== */
+.glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ========== 导航栏样式 ========== */
+#mainNav {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+#mainNav.scrolled {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    border-bottom-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ========== 核心动画 ========== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes float-delayed {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(200%); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.3), 0 0 60px rgba(108, 92, 231, 0.1); }
+    50% { box-shadow: 0 0 30px rgba(108, 92, 231, 0.5), 0 0 80px rgba(108, 92, 231, 0.2); }
+}
+
+@keyframes confetti-fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes bounce-in {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes count-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== 动画类 ========== */
+.animate-fade-in-up { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+.animate-slide-in-left { animation: slideInLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-in-right { animation: slideInRight 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-scale-in { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 5s ease-in-out infinite; animation-delay: -2s; }
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-shimmer { animation: shimmer 2s ease-in-out infinite; }
+.animate-bounce-in { animation: bounce-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ========== Hero区域 ========== */
+.hero-content { animation: slideInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.hero-visual { animation: slideInRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.2s; opacity: 0; }
+
+/* ========== 维度卡片 ========== */
+.dimension-card {
+    opacity: 0;
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.dimension-card:nth-child(1) { animation-delay: 0.1s; }
+.dimension-card:nth-child(2) { animation-delay: 0.2s; }
+.dimension-card:nth-child(3) { animation-delay: 0.3s; }
+.dimension-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* ========== 题目卡片样式 ========== */
+.question-card {
+    opacity: 0;
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.question-card:nth-child(1) { animation-delay: 0.05s; }
+.question-card:nth-child(2) { animation-delay: 0.1s; }
+.question-card:nth-child(3) { animation-delay: 0.15s; }
+.question-card:nth-child(4) { animation-delay: 0.2s; }
+.question-card:nth-child(5) { animation-delay: 0.25s; }
+.question-card:nth-child(6) { animation-delay: 0.3s; }
+.question-card:nth-child(7) { animation-delay: 0.35s; }
+
+/* ========== 选项按钮样式 ========== */
+.option-btn {
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.option-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.08), transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.option-btn:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.option-btn:hover {
+    border-color: rgba(108, 92, 231, 0.3);
+    transform: translateX(4px);
+}
+
+.option-btn.selected {
+    background: linear-gradient(135deg, #6C5CE7, #8B6FFF, #FD79A8);
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+    color: white;
+    border-color: transparent;
+    transform: translateX(6px) scale(1.01);
+    box-shadow: 0 8px 30px rgba(108, 92, 231, 0.3), 0 2px 8px rgba(108, 92, 231, 0.2);
+}
+
+.option-btn.selected .option-icon {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+    border-color: transparent;
+}
+
+.option-btn.selected .option-text {
+    color: white;
+}
+
+/* ========== 人格卡片样式 ========== */
+.personality-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+}
+
+.personality-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* ========== 人格图标华丽效果 ========== */
+.personality-icon-wrap {
+    position: relative;
+}
+
+.personality-icon-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.personality-card:hover .personality-icon-wrap::before {
+    opacity: 1;
+}
+
+.personality-icon-wrap i {
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+    transition: all 0.3s ease;
+}
+
+.personality-card:hover .personality-icon-wrap i {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+    transform: scale(1.1);
+}
+
+/* 结果页图标光晕效果 */
+@keyframes icon-glow-pulse {
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(108, 92, 231, 0.3)); }
+    50% { filter: drop-shadow(0 0 20px rgba(108, 92, 231, 0.6)); }
+}
+
+.result-card-inner .text-7xl i {
+    animation: icon-glow-pulse 3s ease-in-out infinite;
+}
+
+/* decorEmoji 微动画 */
+@keyframes emoji-sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    25% { transform: scale(1.15) rotate(-5deg); opacity: 0.9; }
+    50% { transform: scale(1.05) rotate(3deg); opacity: 1; }
+    75% { transform: scale(1.1) rotate(-2deg); opacity: 0.95; }
+}
+
+.result-card-inner .animate-float-slow {
+    animation: emoji-sparkle 4s ease-in-out infinite, float-slow 6s ease-in-out infinite;
+}
+
+.result-card-inner .animate-float-delayed {
+    animation: emoji-sparkle 5s ease-in-out infinite 1s, float-delayed 5s ease-in-out infinite;
+}
+
+/* ========== 人格分组卡片 ========== */
+.personality-group-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.personality-group-card:hover {
+    transform: translateY(-4px);
+}
+
+/* ========== 结果页面维度条 ========== */
+.dimension-bar {
+    transition: width 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.dimension-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ========== 结果卡片渐变边框 ========== */
+.result-card-border {
+    background: linear-gradient(135deg, #6C5CE7, #FD79A8, #FDCB6E, #00CEC9, #6C5CE7);
+    background-size: 300% 300%;
+    animation: gradient-shift 4s ease infinite;
+    padding: 3px;
+    border-radius: 2rem;
+}
+
+.result-card-inner {
+    background: white;
+    border-radius: calc(2rem - 3px);
+}
+
+/* ========== 结果页英雄区 V3 样式 ========== */
+
+/* 主卡片 */
+.result-main-card-v3 {
+    box-shadow: 0 30px 100px rgba(108, 92, 231, 0.15), 0 10px 30px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.5s ease, transform 0.5s ease;
+}
+
+.result-main-card-v3:hover {
+    box-shadow: 0 35px 110px rgba(108, 92, 231, 0.18), 0 14px 36px rgba(0, 0, 0, 0.08);
+}
+
+/* 头像入场动画 */
+@keyframes avatar-entrance {
+    0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+    50% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.result-avatar-entrance {
+    animation: avatar-entrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+/* 头像光晕呼吸 */
+@keyframes avatar-glow-breathe {
+    0%, 100% { opacity: 0.25; transform: scale(1.05); }
+    50% { opacity: 0.5; transform: scale(1.15); }
+}
+
+.result-avatar-glow {
+    animation: avatar-glow-breathe 3.5s ease-in-out infinite;
+}
+
+/* 头像悬浮微动 */
+@keyframes avatar-float-v3 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.result-avatar-float {
+    animation: avatar-float-v3 5s ease-in-out infinite;
+}
+
+/* 头像虚线环旋转 */
+@keyframes ring-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.result-avatar-ring {
+    animation: ring-rotate 25s linear infinite;
+}
+
+/* 角标弹出 */
+@keyframes badge-pop {
+    0% { opacity: 0; transform: scale(0) rotate(-30deg); }
+    60% { transform: scale(1.2) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.result-badge-pop {
+    animation: badge-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+}
+
+/* 顶部标签入场 */
+@keyframes badge-enter {
+    0% { opacity: 0; transform: translateY(-12px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.result-badge-enter {
+    opacity: 0;
+    animation: badge-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 字母逐个弹出 */
+@keyframes letter-pop {
+    0% { opacity: 0; transform: translateY(30px) scale(0.5); }
+    60% { opacity: 1; transform: translateY(-4px) scale(1.08); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.result-letter-pop {
+    display: inline-block;
+    opacity: 0;
+    animation: letter-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 名称滑入 */
+@keyframes name-slide {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.result-name-slide {
+    animation: name-slide 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+}
+
+/* 标语淡入 */
+.result-tagline-fade {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both;
+}
+
+/* 底部信息行入场 */
+.result-pct-enter {
+    animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+/* 光斑浮动 */
+@keyframes orb-float-v2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(20px, -15px) scale(1.1); }
+    66% { transform: translate(-15px, 10px) scale(0.95); }
+}
+
+.result-orb-float {
+    animation: orb-float-v2 8s ease-in-out infinite;
+}
+
+/* ========== 滚动条美化 ========== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5A4BD1;
+}
+
+/* ========== 页面切换动画 ========== */
+.page-enter {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ========== 彩纸效果 ========== */
+.confetti {
+    position: fixed;
+    top: -10px;
+    z-index: 100;
+    pointer-events: none;
+    animation: confetti-fall linear forwards;
+}
+
+/* ========== 答题完成标记 ========== */
+.question-card.answered {
+    border-color: rgba(108, 92, 231, 0.15);
+}
+
+.question-card.answered::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: bounce-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ========== 维度标签头 ========== */
+.dimension-header {
+    position: relative;
+}
+
+.dimension-header::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    border-radius: 2px;
+}
+
+.dimension-header.dim-blue::before { background: linear-gradient(to bottom, #60a5fa, #3b82f6); }
+.dimension-header.dim-green::before { background: linear-gradient(to bottom, #34d399, #10b981); }
+.dimension-header.dim-orange::before { background: linear-gradient(to bottom, #fb923c, #f97316); }
+.dimension-header.dim-purple::before { background: linear-gradient(to bottom, #a78bfa, #8b5cf6); }
+
+/* ========== 结果页面统计数字 ========== */
+.stat-number {
+    animation: count-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ========== 工具提示 ========== */
+.tooltip-card {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.tooltip-trigger:hover .tooltip-card {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* ========== 响应式调整 ========== */
+@media (max-width: 768px) {
+    .question-card { padding: 0.75rem; }
+    .bg-orb { display: none; }
+    .hero-content, .hero-visual { animation-delay: 0s !important; }
+
+    /* 结果页主卡片 */
+    .result-main-card-v3 {
+        border-radius: 1.25rem;
+    }
+    .result-type-code-v2 {
+        font-size: 3rem !important;
+    }
+
+    /* 维度条标签文字 */
+    .dimension-bar-label {
+        font-size: 12px;
+    }
+
+    /* 测试页进度条区域 */
+    .glass-card {
+        padding: 0.75rem;
+    }
+
+    /* 维度标签头 sticky 位置 */
+    .dimension-header {
+        top: 7rem !important;
+        padding: 0.5rem 0.75rem;
+    }
+
+    /* 选项按钮 */
+    .option-btn {
+        padding: 0.65rem 0.75rem;
+    }
+
+    /* 选项区域左侧间距缩小 */
+    .question-card .space-y-2,
+    .question-card .space-y-3 {
+        margin-left: 0 !important;
+    }
+
+    /* 版本选择卡片 */
+    .version-card {
+        padding: 1.25rem;
+        border-radius: 1.25rem;
+    }
+
+    /* 人格分组卡片 */
+    .personality-group-card {
+        padding: 1rem;
+        border-radius: 1.25rem;
+    }
+
+    /* 人格卡片 */
+    .personality-card {
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+    }
+
+    /* 词对题卡片 */
+    .word-pair-card {
+        padding: 0.75rem;
+    }
+
+    /* 详情页横幅 */
+    .detail-banner {
+        min-height: 140px;
+        border-radius: 1.25rem;
+    }
+
+    /* 详情页横幅内容居中 */
+    .detail-banner .flex.flex-col {
+        align-items: center;
+        text-align: center;
+    }
+
+    /* 分享弹窗 */
+    .share-modal-content {
+        width: 95vw;
+        max-height: 90vh;
+        border-radius: 1.25rem;
+    }
+
+    /* 结果页头像缩小 */
+    .result-avatar-entrance .result-avatar-float,
+    .result-avatar-float {
+        width: 5.5rem !important;
+        height: 5.5rem !important;
+    }
+
+    /* 装饰环缩小 */
+    .result-avatar-ring {
+        inset: -0.5rem !important;
+    }
+
+    /* 结果页维度分析间距 */
+    .dimension-bar {
+        height: 8px;
+    }
+
+    /* Toast 提示移动端适配 */
+    .toast-notification {
+        top: 5rem !important;
+        left: 50% !important;
+        width: 90vw;
+        max-width: 320px;
+    }
+
+    /* 导航栏移动端优化 */
+    #mainNav {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* 页脚移动端 */
+    footer {
+        padding: 1.25rem 0;
+    }
+
+    /* 结果页操作按钮组 */
+    .result-actions-wrap {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    /* 词对题网格改为单列 */
+    .word-pair-grid-mobile {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* 超小屏幕额外优化 */
+    .result-main-card-v3 {
+        border-radius: 1rem;
+    }
+    .result-type-code-v2 {
+        font-size: 2.5rem !important;
+    }
+
+    .question-card {
+        padding: 0.625rem;
+        border-radius: 0.75rem;
+    }
+
+    .option-btn {
+        padding: 0.5rem 0.625rem;
+        font-size: 12px;
+    }
+
+    .option-btn .option-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+        min-width: 1.5rem;
+        font-size: 10px;
+    }
+
+    .personality-card {
+        padding: 0.5rem;
+    }
+
+    .version-card {
+        padding: 1rem;
+    }
+
+    .personality-group-card {
+        padding: 0.75rem;
+    }
+
+    .detail-banner {
+        min-height: 120px;
+    }
+
+    /* 结果页头像进一步缩小 */
+    .result-avatar-entrance .result-avatar-float,
+    .result-avatar-float {
+        width: 4.5rem !important;
+        height: 4.5rem !important;
+    }
+
+    .result-type-code-v2 {
+        font-size: 2.25rem !important;
+    }
+
+    /* 维度标签头进一步缩小 */
+    .dimension-header {
+        top: 6.5rem !important;
+        padding: 0.4rem 0.625rem;
+    }
+
+    /* 进度条区域 */
+    .glass-card {
+        padding: 0.625rem;
+    }
+
+    /* 分享弹窗 */
+    .share-modal-content {
+        width: 96vw;
+        max-height: 92vh;
+        border-radius: 1rem;
+    }
+
+    .share-modal-content .px-6 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* 版本选择按钮 */
+    .version-select-btn {
+        padding: 0.625rem;
+        font-size: 13px;
+    }
+
+    /* 人格卡片内文字 */
+    .personality-card .text-xs {
+        font-size: 10px;
+    }
+
+    /* 详情页trait项 */
+    .detail-trait-item {
+        padding: 0.625rem;
+    }
+
+    .detail-trait-item p {
+        font-size: 13px;
+    }
+
+    /* 详情页职业标签 */
+    .detail-career-tag {
+        padding: 0.375rem 0.75rem;
+        font-size: 12px;
+    }
+}
+
+/* ========== 超窄屏幕适配 (≤360px) ========== */
+@media (max-width: 360px) {
+    .result-type-code-v2 {
+        font-size: 2rem !important;
+    }
+
+    .result-avatar-entrance .result-avatar-float,
+    .result-avatar-float {
+        width: 4rem !important;
+        height: 4rem !important;
+    }
+
+    .question-card {
+        padding: 0.5rem;
+    }
+
+    .option-btn {
+        padding: 0.4rem 0.5rem;
+    }
+
+    .dimension-header {
+        top: 6rem !important;
+    }
+
+    /* 版本卡片内容紧凑 */
+    .version-card h3 {
+        font-size: 1rem;
+    }
+
+    /* 人格分组标题 */
+    .personality-group-card h3 {
+        font-size: 0.9rem;
+    }
+}
+
+/* ========== 禁止选中文字（测试时） ========== */
+.no-select {
+    user-select: none;
+}
+
+/* ========== 移动端触摸优化 ========== */
+@media (hover: none) and (pointer: coarse) {
+    /* 移动端取消hover效果中的位移，避免点击时跳动 */
+    .option-btn:hover {
+        transform: none;
+    }
+
+    .option-btn.selected {
+        transform: scale(1.01);
+    }
+
+    .personality-card:hover {
+        transform: none;
+    }
+
+    .version-card:hover {
+        transform: none;
+    }
+
+    /* 增大可点击区域 */
+    .option-btn {
+        min-height: 44px;
+    }
+
+    .word-option {
+        min-height: 44px;
+    }
+
+    /* 移动端按钮点击态 */
+    .option-btn:active {
+        transform: scale(0.98);
+        transition-duration: 0.1s;
+    }
+
+    .version-card:active {
+        transform: scale(0.98);
+        transition-duration: 0.1s;
+    }
+
+    .personality-card:active {
+        transform: scale(0.97);
+        transition-duration: 0.1s;
+    }
+}
+
+/* ========== iOS 安全区域适配 ========== */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    footer {
+        padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    }
+
+    #mainNav {
+        padding-top: env(safe-area-inset-top);
+    }
+
+    .share-modal-content {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* ========== 移动端滚动优化 ========== */
+@media (max-width: 768px) {
+    html {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 防止移动端横向溢出 */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* 移动端图片防溢出 */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* ========== 加载动画 ========== */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ========== 版本选择卡片 ========== */
+.version-card {
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.version-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+}
+
+.version-card:nth-child(1) { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.1s; opacity: 0; }
+.version-card:nth-child(2) { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.2s; opacity: 0; }
+.version-card:nth-child(3) { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.3s; opacity: 0; }
+
+.version-select-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.version-select-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.version-select-btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========== 词对题卡片 ========== */
+.word-pair-card {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.word-pair-card:hover {
+    transform: translateY(-2px);
+}
+
+.word-option {
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.word-option:hover {
+    border-color: rgba(108, 92, 231, 0.3);
+    background: rgba(108, 92, 231, 0.03);
+}
+
+.word-option.selected {
+    background: linear-gradient(135deg, #6C5CE7, #8B6FFF, #FD79A8);
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease infinite;
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.3);
+}
+
+.word-option.selected .option-text {
+    color: white;
+}
+
+/* ========== 维度标签头 - 粉色 ========== */
+.dimension-header.dim-pink::before {
+    background: linear-gradient(to bottom, #f472b6, #ec4899);
+}
+
+/* ========== 图片生成加载状态 ========== */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.generating-spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* ========== 分享弹窗样式 ========== */
+@keyframes fadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.95); }
+}
+
+#shareModal {
+    animation: fadeIn 0.2s ease forwards;
+}
+
+.share-modal-backdrop {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.share-modal-content {
+    transform-origin: center center;
+}
+
+.share-modal-content img {
+    -webkit-touch-callout: default !important;
+    touch-action: auto;
+}
+
+/* ========== 人格详情页样式 ========== */
+.detail-banner {
+    min-height: 200px;
+}
+
+.detail-section-icon {
+    transition: height 0.3s ease;
+}
+
+.detail-section:hover .detail-section-icon {
+    height: 2.5rem;
+}
+
+.detail-trait-item {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.detail-trait-item:hover {
+    transform: translateX(6px);
+}
+
+.detail-career-tag {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.detail-intro-card {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.detail-intro-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
